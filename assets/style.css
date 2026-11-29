@@ -65,3 +65,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .stats div{background:#f5c6ee;border-color:#e8a8de}.stats div:nth-child(2){background:#bef1dc;border-color:#95dbbe}.stats div:nth-child(3){background:#ffebad;border-color:#ebd27f}.stats strong{color:#702b83}
 .stylecard{color:#702b83}.stylecard svg{background:#ffe1f2}.stylecard[aria-pressed=true]{background:#ebcdff;border-color:#a342bd;box-shadow:0 0 0 2px #c87be530}
 @media(min-width:761px){.layout > *{scrollbar-color:#c181cf #f8e3f6}.layout > *::-webkit-scrollbar-track{background:#f8e3f6}.layout > *::-webkit-scrollbar-thumb{background:#c181cf;border-color:#f8e3f6}}
+
+.prompt-example img{display:block;width:100%;max-width:634px;height:auto;max-height:430px;object-fit:contain;border-radius:12px}
