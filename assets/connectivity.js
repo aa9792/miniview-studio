@@ -27,21 +27,13 @@ function repairRasterConnections({a,art,fr,outer,nx,ny,dx,dy},mode,width){
 }
 if(typeof module!=='undefined')module.exports={repairRasterConnections};
 
-// Fill narrow gaps by closing the raster; union with the original never deletes ink.
-function closeRasterGaps({a,art,outer,nx,ny,dx,dy},width){
- function pass(src,horizontal,r,dilate){
-  const dst=new Uint8Array(src.length),lines=horizontal?ny:nx,len=horizontal?nx:ny;
-  for(let line=0;line<lines;line++){
-   const prefix=new Int32Array(len+1),at=i=>horizontal?line*nx+i:i*nx+line;
-   for(let i=0;i<len;i++)prefix[i+1]=prefix[i]+src[at(i)];
-   for(let i=0;i<len;i++){const lo=Math.max(0,i-r),hi=Math.min(len-1,i+r),sum=prefix[hi+1]-prefix[lo];dst[at(i)]=dilate?(sum>0?1:0):(lo===i-r&&hi===i+r&&sum===2*r+1?1:0);}
-  }
-  return dst;
+// Add only explicitly selected local bridges; all other openings remain untouched.
+function addLocalBridges({a,art,outer,nx,ny,dx,dy},bridges,w,h){
+ let added=0;
+ for(const b of bridges){const ax=b.from[0]*w,ay=b.from[1]*h,bx=b.to[0]*w,by=b.to[1]*h,r=b.width/2,vx=bx-ax,vy=by-ay,len2=vx*vx+vy*vy;
+ const left=Math.max(1,Math.floor((Math.min(ax,bx)-r)/dx)),right=Math.min(nx-2,Math.ceil((Math.max(ax,bx)+r)/dx)+1),top=Math.max(1,Math.floor((Math.min(ay,by)-r)/dy)),bottom=Math.min(ny-2,Math.ceil((Math.max(ay,by)+r)/dy)+1);
+ for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const X=(x-.5)*dx,Y=(y-.5)*dy,t=len2?Math.max(0,Math.min(1,((X-ax)*vx+(Y-ay)*vy)/len2)):0,i=y*nx+x;if(outer[i]&&Math.hypot(X-ax-t*vx,Y-ay-t*vy)<=r){if(!a[i])added++;a[i]=art[i]=1;}}
  }
- const rx=Math.max(1,Math.floor(width/(2*dx))),ry=Math.max(1,Math.floor(width/(2*dy)));
- let closed=pass(pass(a,true,rx,true),false,ry,true);
- closed=pass(pass(closed,true,rx,false),false,ry,false);
- let filled=0;for(let i=0;i<a.length;i++)if(outer[i]&&closed[i]&&!a[i]){a[i]=art[i]=1;filled++;}
- return filled;
+ return added;
 }
-if(typeof module!=='undefined')module.exports.closeRasterGaps=closeRasterGaps;
+if(typeof module!=='undefined')module.exports.addLocalBridges=addLocalBridges;
