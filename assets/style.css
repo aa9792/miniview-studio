@@ -1,8 +1,8 @@
 
-*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#514258;background:#fff8f5}header{background:#f5dce8;color:white;padding:28px max(20px,calc((100vw - 1120px)/2))}header h1{margin:6px 0;font-size:30px}header p{margin:4px 0;color:#705a79}small,.muted{color:#76647c;line-height:1.6}main{max-width:1160px;margin:auto;padding:20px}nav{display:flex;gap:8px;margin-bottom:18px}button,a.btn{font:inherit;cursor:pointer;border:1px solid #e3ccde;background:white;color:#65476b;border-radius:9px;padding:10px 14px;text-decoration:none;display:inline-block}button:hover,a.btn:hover{background:#f6e7f0}button.primary,nav button.active,a.primary{background:#785080;color:white;border-color:#785080}nav button{flex:1;text-align:left}button:disabled{opacity:.45;cursor:not-allowed}.layout{display:grid;grid-template-columns:350px 1fr;gap:16px}section,.panel{background:white;border:1px solid #eddae5;border-radius:14px;padding:20px;margin-bottom:14px}h2{margin:0 0 12px;font-size:21px}h3{margin:12px 0 8px;font-size:15px}label{display:block;margin:12px 0 5px;font-weight:650}input,select,textarea{font:inherit}input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #dfccdf;border-radius:8px;padding:9px;background:#fff}input[type=range]{width:100%;accent-color:#785080}textarea{resize:vertical}input[type=file]{max-width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:12px;letter-spacing:1px;color:#865e8f;font-weight:bold}.preview{background:linear-gradient(145deg,#f7dde8,#e5def6);border-radius:12px;padding:18px;min-height:200px;display:flex;align-items:center;justify-content:center}svg{width:100%;max-height:430px;display:block}#source{max-width:100%;max-height:180px;object-fit:contain;display:block;margin:10px auto}.note{padding:12px;background:#fff0d9;border-radius:8px;line-height:1.6}.good{background:#e5f2ea}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.stats div{background:#f6eef8;padding:12px;border-radius:8px}.stats strong{display:block;font-size:20px}.hide{display:none!important}footer{padding:0 20px 20px;text-align:center;color:#78667f;font-size:12px}@media(max-width:760px){.layout{grid-template-columns:1fr}nav button{font-size:13px;padding:8px}.stats strong{font-size:16px}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#514258;background:#fff8f5}header{background:#f5dce8;color:white;padding:28px max(20px,calc((100vw - 1120px)/2))}header h1{margin:6px 0;font-size:30px}header p{margin:4px 0;color:#705a79}small,.muted{color:#76647c;line-height:1.6}main{max-width:1160px;margin:auto;padding:20px}nav{display:flex;gap:8px;margin-bottom:18px}button,a.btn{font:inherit;cursor:pointer;border:1px solid #e3ccde;background:white;color:#65476b;border-radius:9px;padding:10px 14px;text-decoration:none;display:inline-block}button:hover,a.btn:hover{background:#f6e7f0}button.primary,nav button.active,a.primary{background:#785080;color:white;border-color:#785080}nav button{flex:1;text-align:left}button:disabled{opacity:.45;cursor:not-allowed}.layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:16px}section,.panel{background:white;border:1px solid #eddae5;border-radius:14px;padding:20px;margin-bottom:14px}h2{margin:0 0 12px;font-size:21px}h3{margin:12px 0 8px;font-size:15px}label{display:block;margin:12px 0 5px;font-weight:650}input,select,textarea{font:inherit}input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #dfccdf;border-radius:8px;padding:9px;background:#fff}input[type=range]{width:100%;accent-color:#785080}textarea{resize:vertical}input[type=file]{max-width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tag{font-size:12px;letter-spacing:1px;color:#865e8f;font-weight:bold}.preview{background:linear-gradient(145deg,#f7dde8,#e5def6);border-radius:12px;padding:18px;min-height:200px;display:flex;align-items:center;justify-content:center}svg{width:100%;max-height:430px;display:block}#source{max-width:100%;max-height:180px;object-fit:contain;display:block;margin:10px auto}.note{padding:12px;background:#fff0d9;border-radius:8px;line-height:1.6}.good{background:#e5f2ea}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.stats div{background:#f6eef8;padding:12px;border-radius:8px}.stats strong{display:block;font-size:20px}.hide{display:none!important}footer{padding:0 20px 20px;text-align:center;color:#78667f;font-size:12px}@media(max-width:760px){.layout{grid-template-columns:1fr}nav button{font-size:13px;padding:8px}.stats strong{font-size:16px}}
 .stylegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stylecard{padding:8px;text-align:left;color:#65476b;min-width:0}.stylecard svg{background:#f9eff6;border-radius:7px;margin-bottom:6px}.stylecard strong,.stylecard small{display:block}.stylecard[aria-pressed=true]{border:2px solid #785080;background:#f4e5f4;padding:7px}.stylecard small{font-size:11px}
-/* V5.1: independent desktop workspace scrolling */
-@media(min-width:761px){
+/* Fixed workspace only on roomy desktop screens with a precise pointer. */
+@media(min-width:1101px) and (min-height:650px) and (hover:hover) and (pointer:fine){
  body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
  header{flex:none;padding:12px max(20px,calc((100vw - 1120px)/2))}header h1{font-size:24px;margin:3px 0}header p{margin:2px 0;font-size:13px}
  main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 20px 8px}
@@ -64,6 +64,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .note{background:#fff0ac;border-color:#edce67;color:#6b4e15}.note.good{background:#c1f3dd;border-color:#83d6b5;color:#275b45}
 .stats div{background:#f5c6ee;border-color:#e8a8de}.stats div:nth-child(2){background:#bef1dc;border-color:#95dbbe}.stats div:nth-child(3){background:#ffebad;border-color:#ebd27f}.stats strong{color:#702b83}
 .stylecard{color:#702b83}.stylecard svg{background:#ffe1f2}.stylecard[aria-pressed=true]{background:#ebcdff;border-color:#a342bd;box-shadow:0 0 0 2px #c87be530}
-@media(min-width:761px){.layout > *{scrollbar-color:#c181cf #f8e3f6}.layout > *::-webkit-scrollbar-track{background:#f8e3f6}.layout > *::-webkit-scrollbar-thumb{background:#c181cf;border-color:#f8e3f6}}
+@media(min-width:1101px) and (min-height:650px) and (hover:hover) and (pointer:fine){.layout > *{scrollbar-color:#c181cf #f8e3f6}.layout > *::-webkit-scrollbar-track{background:#f8e3f6}.layout > *::-webkit-scrollbar-thumb{background:#c181cf;border-color:#f8e3f6}}
 
 .prompt-example img{display:block;width:100%;max-width:634px;height:auto;max-height:430px;object-fit:contain;border-radius:12px}
+
+/* Shared desktop/tablet layout: keep every control reachable without clipping. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0}
+main{width:100%;min-width:0}
+.layout > *,.pair > *,.stats > *{min-width:0}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+button,a.btn,input,select,textarea{max-width:100%}
+button,a.btn{white-space:normal;overflow-wrap:anywhere}
+input[type=text],input[type=number],select,textarea{min-width:0;font-size:16px}
+.note,p,small{overflow-wrap:anywhere}
+.preview{min-width:0}
+.preview svg,.preview img{max-width:100%}
+@media(max-width:1100px){
+ header{padding:20px 20px 16px}
+ header h1{font-size:clamp(22px,3.2vw,30px);line-height:1.35}
+ main{padding:16px}
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button{font-size:15px;min-height:48px;padding:12px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .layout > *{overflow:visible}
+ section,.panel{padding:20px}
+ .preview{padding:16px}
+}
+@media(any-pointer:coarse){
+ button,a.btn,input[type=text],input[type=number],select,input[type=file]::file-selector-button{min-height:44px}
+ input[type=range]{min-height:44px;touch-action:pan-y}
+ input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:middle}
+}
+@media(max-width:480px){
+ header{padding:16px}main{padding:12px}
+ section,.panel{padding:16px}
+ nav{gap:6px}nav button{font-size:14px;padding:10px 8px}
+ .preview{padding:12px;min-height:160px}
+ .stats{gap:6px}.stats div{padding:10px 6px}
+}
