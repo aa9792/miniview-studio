@@ -37,7 +37,7 @@ ${t==='學校吉祥物'?`【吉祥物專屬規則（優先於其他構圖要求�
 【輸出】不要有框！禁止繪製任何外框、矩形框、圓角框、相框或包圍圖案的邊線；外框由平台自行生成。只輸出特色鏤空圖案及必要的薄底部接合線。橫向7:5完整畫布，純黑材料、純白鏤空，正視平面圖。不含文字、銘牌、灰階、陰影或實景。生成前檢查線寬、左右延展與底部對齊，確認沒有外框。直接生成圖片。`;document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===k)));}
 ['subject','customtopic','feature','origin','composition'].forEach(x=>$(x).oninput=makePrompt);document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{$('composition').value=b.dataset.layout;$('layoutmode').value=b.dataset.layout==='side'?'free':'bottom';$('scale').value=100;makePrompt();render()});makePrompt();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copymsg').textContent='已複製提示詞，請前往 Gemini。'}catch(e){$('prompt').select();$('copymsg').textContent=document.execCommand('copy')?'已複製提示詞。':'請按 Ctrl+C 複製選取的文字。'}};
 const samples={train:'<path d="M10 100V80L72 15 122 77 168 42 220 100Z M195 100V67H340V100Z M210 67V49H296V67Z"/><rect x="10" y="96" width="345" height="8"/><path fill="white" d="M215 72h20v12h-20z M245 72h20v12h-20z M275 72h20v12h-20z"/>',light:'<path d="M10 100V82Q40 60 70 82T130 82T190 82T250 82T350 82V100Z M150 90L165 27H193L208 90Z M155 27V14H203V27Z M151 14L179 0 207 14Z"/>',school:'<path d="M10 100V74H48V51H135V29L180 5 225 29V51H312V74H350V100Z"/><path fill="white" d="M65 62h20v16H65z M100 62h20v16h-20z M165 53h30v47h-30z M240 62h20v16h-20z M275 62h20v16h-20z"/>'};
-function loadURL(url,desc,owned=false){libMode=false;let im=new Image();im.onload=()=>{source=im;$('source').src=im.src;$('source').classList.remove('hide');$('status').textContent=desc;render();if(owned)setTimeout(()=>URL.revokeObjectURL(url),1000)};im.onerror=()=>{$('status').textContent='圖片讀取失敗，請改用 PNG 或 JPG。';if(owned)URL.revokeObjectURL(url)};im.src=url}function sample(k){loadURL('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 360 115" width="720" height="230"><rect width="360" height="115" fill="white"/><g fill="black" transform="translate(0 5)">${samples[k]}</g></svg>`),'已載入內建剪影，可直接調整。')};document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>sample(b.dataset.sample));$('file').onchange=()=>{let f=$('file').files[0];if(f)loadURL(URL.createObjectURL(f),'已匯入：'+f.name,true)};$('clear').onclick=()=>{libMode=false;source=null;$('source').classList.add('hide');$('file').value='';$('status').textContent='已清空圖案。';render()};
+function loadURL(url,desc,owned=false){libMode=false;let im=new Image();im.onload=()=>{source=im;$('source').src=im.src;$('source').classList.remove('hide');$('status').textContent=desc;render();if(owned)setTimeout(()=>URL.revokeObjectURL(url),1000)};im.onerror=()=>{$('status').textContent='圖片讀取失敗，請改用 PNG 或 JPG。';if(owned)URL.revokeObjectURL(url)};im.src=url}function sample(k){loadURL('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 360 115" width="720" height="230"><rect width="360" height="115" fill="white"/><g fill="black" transform="translate(0 5)">${samples[k]}</g></svg>`),'已載入內建剪影，可直接調整。')};document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>sample(b.dataset.sample));$('file').onchange=()=>{let f=$('file').files[0];if(f){setFullImport();loadURL(URL.createObjectURL(f),'已匯入：'+f.name,true)}};$('clear').onclick=()=>{libMode=false;source=null;$('source').classList.add('hide');$('file').value='';$('status').textContent='已清空圖案。';render()};
 function dims(){let n=(id,a,b,def)=>clamp(Number($(id).value)||def,a,b);return {w:n('w',25,100,70),h:n('h',18,80,50),z:+$('z').value,b:+$('b').value,r:4,frame:$('frame').value}};
 function outline(x,y,w,h,kind,r){let X=Math.abs(x-w/2),Y=Math.abs(y-h/2);if(kind==='oval')return (X/(w/2))**2+(Y/(h/2))**2<=1;if(kind==='rect')return X<=w/2&&Y<=h/2;r=Math.min(r,w/2,h/2);return Math.hypot(Math.max(0,X-w/2+r),Math.max(0,Y-h/2+r))<=r}
 function mask(d){const pitch=.10,nx=Math.ceil(d.w/pitch)+2,ny=Math.ceil(d.h/pitch)+2,dx=d.w/(nx-2),dy=d.h/(ny-2),N=nx*ny;let a=new Uint8Array(N),fr=new Uint8Array(N),outer=new Uint8Array(N),art=new Uint8Array(N);let idx=(x,y)=>y*nx+x;let xx=x=>(x-.5)*dx,yy=y=>(y-.5)*dy;for(let y=1;y<ny-1;y++)for(let x=1;x<nx-1;x++){let X=xx(x),Y=yy(y),i=idx(x,y);if(outline(X,Y,d.w,d.h,d.frame,d.r)){outer[i]=1;if(!outline(X-d.b,Y-d.b,d.w-2*d.b,d.h-2*d.b,d.frame,Math.max(0,d.r-d.b)))fr[i]=a[i]=1}}
@@ -58,7 +58,7 @@ let [leftX,leftV]=peakCol(x0,clamp(x0+scanX,x0,x1));
 let [rightX,rightV]=peakCol(clamp(x1-scanX,x0,x1),x1);
 let [topA,topB]=bandAroundRow(topY,topV),[botA,botB]=bandAroundRow(botY,botV),[leftA,leftB]=bandAroundCol(leftX,leftV),[rightA,rightB]=bandAroundCol(rightX,rightV);
 let T=topB-y0+1,B=y1-botA+1,L=leftB-x0+1,R=x1-rightA+1;
-let good=topV>.35&&botV>.35&&leftV>.35&&rightV>.35&&topY<y0+BH*.18&&botY>y1-BH*.18&&leftX<x0+BW*.18&&rightX>x1-BW*.18;
+let good=topV>.80&&botV>.80&&leftV>.80&&rightV>.80&&topY<y0+BH*.18&&botY>y1-BH*.18&&leftX<x0+BW*.18&&rightX>x1-BW*.18;
 if(good){
 let cropL=leftB+1,cropR=rightA-1,cropT=topB+1,cropB=botA-1;
 if(cropR-cropL+1>BW*.35 && cropB-cropT+1>BH*.35){
@@ -221,3 +221,19 @@ function project3mf(){if(!profile)throw Error('尚未載入 A1／PLA 範本');co
 $('mf').onclick=()=>{try{render();if(!model.valid)throw Error('模型未通過網格檢查，請調整圖案');download(project3mf(),'MiniView_A1_PLA_V56.3mf');$('mfstatus').textContent='已產生專案，請使用 Bambu Studio 開啟並確認設定。'}catch(e){$('mfstatus').textContent=e.message}};
 $('libexample').click();step(1);
 $('libenlarge').onclick=()=>{const it=libItems[libActive];if(!it)return;const factor=Math.min(1.25,100/it.w,80/it.h);it.w=+(it.w*factor).toFixed(2);it.h=+(it.h*factor).toFixed(2);libraryPreview();};
+
+// Restore the complete source instead of applying destructive frame detection.
+function setFullImport(){
+ $('stripframe').checked=false;
+ $('opt').checked=false;
+ $('invert').checked=false;
+ $('smooth').value=0;
+ $('reinforce').value=0;
+ $('resizeMode').value='ratio';
+ $('scale').value=100;
+ $('layoutmode').value='bottom';
+ $('pos').value=50;
+ $('vpos').value=100;
+ $('repair').value='bridge';
+}
+$('fitimport').onclick=()=>{if(!source){$('status').textContent='請先匯入圖片，再完整顯示原圖。';return;}setFullImport();render();$('status').textContent='已恢復完整原圖、等比例縮放，並關閉外框裁除與細節最佳化。';};
