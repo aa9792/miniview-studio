@@ -26,3 +26,22 @@ function repairRasterConnections({a,art,fr,outer,nx,ny,dx,dy},mode,width){
  return {removed,bridged,unresolved,parts};
 }
 if(typeof module!=='undefined')module.exports={repairRasterConnections};
+
+// Fill narrow gaps by closing the raster; union with the original never deletes ink.
+function closeRasterGaps({a,art,outer,nx,ny,dx,dy},width){
+ function pass(src,horizontal,r,dilate){
+  const dst=new Uint8Array(src.length),lines=horizontal?ny:nx,len=horizontal?nx:ny;
+  for(let line=0;line<lines;line++){
+   const prefix=new Int32Array(len+1),at=i=>horizontal?line*nx+i:i*nx+line;
+   for(let i=0;i<len;i++)prefix[i+1]=prefix[i]+src[at(i)];
+   for(let i=0;i<len;i++){const lo=Math.max(0,i-r),hi=Math.min(len-1,i+r),sum=prefix[hi+1]-prefix[lo];dst[at(i)]=dilate?(sum>0?1:0):(lo===i-r&&hi===i+r&&sum===2*r+1?1:0);}
+  }
+  return dst;
+ }
+ const rx=Math.max(1,Math.floor(width/(2*dx))),ry=Math.max(1,Math.floor(width/(2*dy)));
+ let closed=pass(pass(a,true,rx,true),false,ry,true);
+ closed=pass(pass(closed,true,rx,false),false,ry,false);
+ let filled=0;for(let i=0;i<a.length;i++)if(outer[i]&&closed[i]&&!a[i]){a[i]=art[i]=1;filled++;}
+ return filled;
+}
+if(typeof module!=='undefined')module.exports.closeRasterGaps=closeRasterGaps;
